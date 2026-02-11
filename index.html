@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Motivation Hub</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        header { background: #333; color: #fff; padding: 20px; text-align: center; }
+        .container { width: 80%; margin: auto; overflow: hidden; padding: 20px; }
+        .post-form { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #28a745; color: white; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px; }
+        .post { background: #fff; padding: 15px; margin-top: 10px; border-radius: 8px; border-left: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔥 Motivation Hub</h1>
+    <p>Apne vichar duniya ke saath bantein</p>
+</header>
+
+<div class="container">
+    <!-- Form to Upload Talk -->
+    <div class="post-form">
+        <h3>Nayi Talk Likhein</h3>
+        <input type="text" id="title" placeholder="Talk ka Title...">
+        <textarea id="content" rows="5" placeholder="Apni motivational baat yahan likhein..."></textarea>
+        <button onclick="addTalk()">Upload Karein</button>
+    </div>
+
+    <!-- Section where talks will appear -->
+    <div id="talks-container">
+        <div class="post">
+            <h2>Hamesha Koshish Karein</h2>
+            <p>Safalta ek din mein nahi milti, lekin ek din zaroor milti hai...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addTalk() {
+        const title = document.getElementById('title').value;
+        const content = document.getElementById('content').value;
+
+        if(title === '' || content === '') {
+            alert("Kripya title aur content dono bharein!");
+            return;
+        }
+
+        const talkContainer = document.getElementById('talks-container');
+        
+        const newPost = document.createElement('div');
+        newPost.classList.add('post');
+        newPost.innerHTML = `<h2>${title}</h2><p>${content}</p>`;
+        
+        talkContainer.prepend(newPost);
+
+        // Clear inputs
+        document.getElementById('title').value = '';
+        document.getElementById('content').value = '';
+    }
+</script>
+
+</body>
+</html>
